@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="500.0" prefWidth="800.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.2-ea" fx:controller="sn.mouhammad.isi.gestionlivres.HelloController">
+    <children>
+        <VBox spacing="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" prefWidth="250.0">
+            <children>
+                <Label text="Gestion des Livres" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+                <GridPane vgap="10.0" hgap="5.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="70.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="30.0" />
+                        <RowConstraints minHeight="30.0" />
+                        <RowConstraints minHeight="30.0" />
+                        <RowConstraints minHeight="30.0" />
+                        <RowConstraints minHeight="30.0" />
+                    </rowConstraints>
+                    <children>
+                        <Label text="Titre:" GridPane.rowIndex="0" />
+                        <TextField fx:id="titreField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        
+                        <Label text="Auteur:" GridPane.rowIndex="1" />
+                        <TextField fx:id="auteurField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        
+                        <Label text="Année:" GridPane.rowIndex="2" />
+                        <TextField fx:id="anneeField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        
+                        <Label text="Prix:" GridPane.rowIndex="3" />
+                        <TextField fx:id="prixField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        
+                        <Label text="Type:" GridPane.rowIndex="4" />
+                        <ComboBox fx:id="typeComboBox" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                    </children>
+                </GridPane>
+                <HBox spacing="10.0" alignment="CENTER">
+                    <children>
+                        <Button fx:id="saveBtn" onAction="#onSave" text="Enregistrer" />
+                        <Button fx:id="clearBtn" onAction="#onClear" text="Effacer" />
+                    </children>
+                </HBox>
+                <Separator prefWidth="200.0" />
+                <Label text="Recherche" style="-fx-font-weight: bold;"/>
+                <HBox spacing="5.0">
+                    <children>
+                        <TextField fx:id="searchField" promptText="Rechercher..." HBox.hgrow="ALWAYS" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+        <VBox spacing="10.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="270.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
+            <children>
+                <TableView fx:id="livreTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="idCol" prefWidth="50.0" text="ID" />
+                        <TableColumn fx:id="titreCol" prefWidth="150.0" text="Titre" />
+                        <TableColumn fx:id="auteurCol" prefWidth="120.0" text="Auteur" />
+                        <TableColumn fx:id="anneeCol" prefWidth="70.0" text="Année" />
+                        <TableColumn fx:id="prixCol" prefWidth="80.0" text="Prix" />
+                        <TableColumn fx:id="typeCol" prefWidth="100.0" text="Type" />
+                    </columns>
+                </TableView>
+                <HBox spacing="10.0" alignment="CENTER_RIGHT">
+                    <children>
+                        <Button fx:id="deleteBtn" onAction="#onDelete" text="Supprimer" style="-fx-background-color: #ff4444; -fx-text-fill: white;" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>
